@@ -79,6 +79,24 @@ Sources: AWS Price List API `AmazonQuickSight/eu-central-1` (publication date
 The pages do not state clearly whether a BI-only account without Pro users
 and without topics avoids the fee after the trial.
 
+**Resolution (2026-12-03):** the welcome e-mail sent by AWS Quick at the
+start of the trial states the conditions explicitly:
+
+- The subscribing user is created with the **Admin Pro (Enterprise)** role.
+- During the 30-day trial, subscription fees and the infrastructure fee are
+  waived for up to 25 users.
+- After the trial, "your account automatically moves to a paid subscription
+  including a monthly infrastructure fee".
+- To avoid unexpected charges before the trial ends: "switch to a standard
+  Admin role, ensure no other users in your account hold Professional or
+  Enterprise roles, and confirm Q&A is not enabled via topics or dashboards."
+
+The Quick pricing page, checked again on 2026-12-03, confirms the trial
+terms: "30 days | Up to 25 users per account | Subscription fee +
+infrastructure fee waived"; "No credit card required to begin". It does
+not describe how to cancel. In the console: Manage account -> Account
+settings -> Unsubscribe, which deletes all resources, datasets and users.
+
 ### AWS Budgets
 
 Source: [AWS Budgets pricing](https://aws.amazon.com/aws-cost-management/aws-budgets/pricing/),
@@ -129,5 +147,5 @@ Source: [AWS Budgets pricing](https://aws.amazon.com/aws-cost-management/aws-bud
 
 - Whether the AWS account is eligible for the 200 USD free tier credits
   (account created after 2025-07-15).
-- Exact infrastructure-fee trigger after the Quick Sight trial (see conflict
-  above). Avoided by the trial-only decision.
+- Resolved: infrastructure-fee trigger after the Quick Sight trial (see
+  "Resolution (2026-12-03)" above). Still avoided by the trial-only decision.
