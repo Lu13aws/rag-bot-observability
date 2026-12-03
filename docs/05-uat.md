@@ -2,7 +2,7 @@
 
 > **Status: Draft, not executed.** Test cases for story S4.1.1 (#34). They
 > are executed during the QuickSight free trial and must be completed before
-> 2027-01-03. The columns "Result" and "Evidence" are filled in only during
+> 2026-12-29. The columns "Result" and "Evidence" are filled in only during
 > execution.
 
 ## Scope
@@ -50,7 +50,7 @@ QuickSight dashboard and the Athena reference views.
 
 - All test cases pass, or a deviation is documented with its cause and an
   accepted decision.
-- UAT completed before 2027-01-03; then the dashboard definitions are
+- UAT completed before 2026-12-29; then the dashboard definitions are
   exported (`infra/12_quicksight_export.sh`) and QuickSight is cancelled.
 
 ## Protocol

@@ -3,23 +3,23 @@
 > **Plan.** Nothing in this checklist has been executed yet. Boxes are
 > ticked only when a step has actually been done.
 
-- Trial start: 2026-12-09 (start of Sprint 3)
-- Trial length: 30 days (until about 2027-01-07)
-- **Cancellation no later than 2027-01-03**
+- Trial start: 2026-12-03
+- Trial length: 30 days (until about 2027-01-02)
+- **Cancellation no later than 2026-12-29**
 - All QuickSight actions are done by the author in the console. Commands that
   read from or export QuickSight are run only after explicit approval.
 
-## Before the trial (until 2026-12-08, repository only)
+## Before the trial (until 2026-12-02, repository only)
 
 - [ ] Specifications 01 to 05 in `quicksight/specs/` reviewed
 - [ ] `quicksight/rls/rls-rules.csv` and `team-defaults.csv` reviewed
 - [ ] `python ingestion/compare_kpis.py` -> "Mismatches: none"
 - [ ] `bash infra/09_tag_coverage.sh` -> 0 untagged cost-relevant resources
 - [ ] Three e-mail aliases for the readers chosen (not stored in the repository)
-- [ ] Calendar entries: 2027-01-02 export of dashboard definitions and
-      screenshots (S5.2.1); 2027-01-03 cancellation at the latest
+- [ ] Calendar entries: 2026-12-28 export of dashboard definitions and
+      screenshots (S5.2.1); 2026-12-29 cancellation at the latest
 
-## Day 1 (2026-12-09, QuickSight console)
+## Day 1 (2026-12-03, QuickSight console)
 
 - [ ] 7. Subscribe to the QuickSight **Enterprise trial** in **eu-central-1**.
       **Read the AWS confirmation screen yourself** before confirming: it
@@ -56,10 +56,10 @@
 - [ ] 22. Weekly: project budget and Cost Explorer; QuickSight 0 USD during
       the trial, all other project cost below 1 USD (NFR-03)
 
-## Before the cancellation (2027-01-02 to 2027-01-03 at the latest)
+## Before the cancellation (2026-12-28 to 2026-12-29 at the latest)
 
 - [ ] 23. UAT completed with protocol (#34)
 - [ ] 24. Dashboard definitions exported with `describe-dashboard-definition`
       (only after approval) and screenshots stored in `quicksight/` (#47)
-- [ ] 25. QuickSight cancelled, **no later than 2027-01-03** (#47)
+- [ ] 25. QuickSight cancelled, **no later than 2026-12-29** (#47)
 - [ ] 26. Billing shows no QuickSight charges after the cancellation (NFR-03)

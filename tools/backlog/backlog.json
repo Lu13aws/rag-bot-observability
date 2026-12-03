@@ -20,7 +20,7 @@
     {"title": "Sprint 3", "due_on": "2026-12-22", "state": "open",
      "description": "Start of the QuickSight free trial, dashboards, row-level security and refresh."},
     {"title": "Sprint 4", "due_on": "2027-01-05", "state": "open",
-     "description": "UAT, governance, documentation and teardown. QuickSight is cancelled no later than 2027-01-03; UAT is completed before that date."}
+     "description": "UAT, governance, documentation and teardown. QuickSight is cancelled no later than 2026-12-29; UAT is completed before that date."}
   ],
   "issues": [
     {"id": "E1", "type": "epic", "title": "[Epic 1] Requirements and KPI definition",
@@ -160,7 +160,7 @@
 
     {"id": "E3", "type": "epic", "title": "[Epic 3] Dashboards",
      "labels": ["epic", "dashboard"], "milestone": null, "status": "In progress", "closed": false,
-     "description": "Build QuickSight dashboards for management, operations and AI engineering on the Athena KPI views, with row-level security and scheduled refresh. QuickSight is used only within its 30-day free trial and cancelled no later than 2027-01-03.",
+     "description": "Build QuickSight dashboards for management, operations and AI engineering on the Athena KPI views, with row-level security and scheduled refresh. QuickSight is used only within its 30-day free trial and cancelled no later than 2026-12-29.",
      "refs": ["quicksight/", "FR-01", "NFR-01", "NFR-02"]},
 
     {"id": "F3.1", "type": "feature", "parent": "E3", "title": "[F3.1] QuickSight setup within the free trial",
@@ -171,7 +171,7 @@
      "labels": ["story", "dashboard", "cost"], "milestone": "Sprint 3", "status": "Ready", "priority": "P0", "closed": false,
      "story": "As the project owner, I want QuickSight only within the 30-day free trial, so that the cost stays within NFR-03.",
      "acceptance": [["Region eu-central-1; no Pro users, no topics, no Q&A", false],
-                    ["Cancellation scheduled as a calendar reminder, no later than 2027-01-03", false],
+                    ["Cancellation scheduled as a calendar reminder, no later than 2026-12-29", false],
                     ["Athena data source and SPICE dataset based on the KPI views", false]],
      "refs": ["NFR-03"]},
 
@@ -245,7 +245,7 @@
      "acceptance": [["One test case per FR and NFR", false],
                     ["Tolerance rules from section 3.1 applied", false],
                     ["Protocol with pass/fail result and evidence per test case", false],
-                    ["UAT completed before 2027-01-03, while QuickSight is still in the trial", false]],
+                    ["UAT completed before 2026-12-29, while QuickSight is still in the trial", false]],
      "refs": ["FR-01", "FR-06", "NFR-01", "NFR-05"]},
 
     {"id": "F4.2", "type": "feature", "parent": "E4", "title": "[F4.2] Data governance",
@@ -325,7 +325,7 @@
      "acceptance": [["Lists all project resources by tag; dry run by default", false],
                     ["Deletes only after explicit confirmation", false],
                     ["Before cancelling: dashboard definitions (describe-dashboard-definition) and screenshots exported to quicksight/", false],
-                    ["QuickSight cancelled no later than 2027-01-03", false],
+                    ["QuickSight cancelled no later than 2026-12-29", false],
                     ["Decision documented whether the budget is kept or removed", false]],
      "refs": ["NFR-03"]}
   ]
