@@ -7,7 +7,8 @@ Requirements-first KPI monitoring for a RAG assistant on AWS: S3, Glue, Athena a
 ## Goal
 Show how business needs for an AI bot are turned into clear reporting
 requirements, a KPI catalog and management dashboards. The monitored
-system is a fictional RAG assistant inspired by my own RAG platform [link].
+system is a fictional RAG assistant inspired by my own
+[RAG platform](https://platform.bridging-data.com/login/).
 All data is synthetic.
 
 ## Approach
@@ -139,4 +140,4 @@ with code 1.
 
 ## Author
 Luciano Sulaimon, Business Analyst / Requirements Engineer
-[LinkedIn or website]
+[LinkedIn](https://www.linkedin.com/in/luciano-sulaimon/)
