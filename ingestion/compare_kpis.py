@@ -181,11 +181,17 @@ def main() -> None:
 
     expected, expected_failures = expected_values()
     actual, kpi02_numerator = {}, {}
+    seen, duplicates, athena_total, athena_null = set(), [], 0, 0
     for row in athena_rows(cfg, KPI_QUERY):
         key = (row["kpi_id"], row["grain"], row["period_label"], *[row[d] for d in DIMS])
+        athena_total += 1
+        if key in seen:  # a dict would silently merge duplicate rows
+            duplicates.append(key)
+        seen.add(key)
         if row["kpi_id"] == "KPI-02":
             kpi02_numerator[key[1:]] = float(row["numerator"])
         if row["kpi_value"] is None:
+            athena_null += 1
             continue  # same as the validator: no value for empty populations
         actual[key] = {
             "value": float(row["kpi_value"]),
@@ -198,7 +204,7 @@ def main() -> None:
         actual_failures[(row["grain"], row["period_label"], *[row[d] for d in DIMS],
                          row["status"], row["error_type"])] = int(row["failed_queries"])
 
-    mismatches = []
+    mismatches = [f"{key}: duplicate key in Athena" for key in duplicates]
     for key in sorted(set(expected) - set(actual)):
         mismatches.append(f"{key}: missing in Athena")
     for key in sorted(set(actual) - set(expected)):
@@ -230,7 +236,9 @@ def main() -> None:
 
     all_rows = [k for k in common if tuple(k[3:]) == ALL]
     combos = {tuple(k[3:]) for k in common}
-    print(f"\nKPI rows: validator={len(expected)}, athena={len(actual)}, compared={len(common)} "
+    print(f"\nAthena rows in v_kpi_all: {athena_total} (without value: {athena_null}; "
+          f"duplicate keys: {len(duplicates)})")
+    print(f"KPI rows with value: validator={len(expected)}, athena={len(actual)}, compared={len(common)} "
           f"({len(combos)} dimension combinations; rows with all/all/all: {len(all_rows)})")
     print(f"Failure rows: validator={len(expected_failures)}, athena={len(actual_failures)}; "
           f"checked against {len(kpi02_numerator)} KPI-02 numerators")

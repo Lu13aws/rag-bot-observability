@@ -31,7 +31,8 @@
 - [ ] 9. Data source Athena, workgroup `rag-bot-observability`; connection
       test succeeds
 - [ ] 10. Datasets `v_kpi_all` and `v_failures_by_type` in SPICE; rows
-      13,680 and 2,176
+      13,734 and 2,176 (13,734 incl. 54 KPI-04 day rows without a value:
+      no rated queries in that selection)
 - [ ] 11. Refresh schedule daily 07:00 / 07:05 Europe/Zurich, e-mail on
       failure (`specs/05-refresh.md`)
 - [ ] 12. Groups `team-a`, `team-b`, `management`; three readers invited,
@@ -50,7 +51,7 @@
       check that both datasets show the same selection (#27)
 - [ ] 18. AI engineering sheet per `specs/03-ai-engineering.md` (#28)
 - [ ] 19. Row-level security tests T1 to T7 per `specs/04-access-and-rls.md` (#30)
-- [ ] 20. Refresh history "Completed", rows 13,680 / 2,176 (#31)
+- [ ] 20. Refresh history "Completed", rows 13,734 / 2,176 (#31)
 - [ ] 21. After each step: update the spec to what was actually built, set
       its status to "Implemented", then set the story to Done
 - [ ] 22. Weekly: project budget and Cost Explorer; QuickSight 0 USD during
