@@ -13,3 +13,6 @@ infra/.rendered/
 # Regenerate the full set with: python ingestion/generate_sample_logs.py
 sample-data/raw/*
 !sample-data/raw/dt=2026-08-03/
+
+# Private documents, not part of the repository
+pitch/
