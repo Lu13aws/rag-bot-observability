@@ -36,7 +36,7 @@ data (need-to-know principle).
 ## Row-level security rules
 
 File: [`quicksight/rls/rls-rules.csv`](../rls/rls-rules.csv), uploaded to
-QuickSight as dataset `rls_rules` (file upload).
+QuickSight as rules dataset `rls-rules` ("Create rules dataset", file upload).
 
 | GroupName | user_group | Sees |
 |---|---|---|
@@ -60,7 +60,7 @@ empty.
 Solution: **dynamic default value** for the team parameter `pTeam`.
 
 - File: [`quicksight/rls/team-defaults.csv`](../rls/team-defaults.csv),
-  uploaded as dataset `team_defaults`.
+  uploaded as dataset `team-defaults` (normal dataset, no RLS).
 - Mapping: `team-a` -> `team_a`, `team-b` -> `team_b`, `management` -> `all`;
   static fallback `all`.
 - The team control takes its values from the dataset field `user_group`, so
@@ -77,11 +77,13 @@ box only (sheets still open empty).
 1. Create the groups `team-a`, `team-b`, `management`.
 2. Invite three readers (e-mail aliases) and add each to exactly one group;
    add the author to `management`.
-3. Upload `rls-rules.csv` as dataset `rls_rules`.
-4. On `v_kpi_all` and on `v_failures_by_type`: Row-level security ->
-   select `rls_rules` -> activate.
-5. Upload `team-defaults.csv` as dataset `team_defaults`.
-6. Parameter `pTeam`: dynamic default from `team_defaults`, fallback `all`;
+3. Upload `rls-rules.csv` as rules dataset `rls-rules` (Data -> Create dataset
+   -> Create rules dataset).
+4. On `v_kpi_all` and on `v_failures_by_type`: Access -> Row-level security
+   -> "User-based rules" -> select `rls-rules` -> Apply Rules Dataset -> ON.
+   "Tag-based rules" stay off (only for embedded dashboards).
+5. Upload `team-defaults.csv` as dataset `team-defaults` (normal dataset).
+6. Parameter `pTeam`: dynamic default from `team-defaults`, fallback `all`;
    the team control lists the values of the field `user_group`.
 
 ## Tests (NFR-02)

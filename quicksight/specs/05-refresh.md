@@ -20,7 +20,7 @@ previous day are available by 08:00 Europe/Zurich (NFR-01).
 |---|---|---|---|
 | `v_kpi_all` | Full refresh | Daily 07:00, time zone Europe/Zurich | 13,734 rows (incl. 54 KPI-04 day rows without a value: no rated queries in that selection); an incremental refresh would only add complexity |
 | `v_failures_by_type` | Full refresh | Daily 07:05, Europe/Zurich | Offset so the two Athena queries do not run at the same time |
-| `rls_rules`, `team_defaults` | None | - | File uploads; changed only by uploading the files from `quicksight/rls/` again |
+| `rls-rules`, `team-defaults` | None | - | File uploads; changed only by uploading the files from `quicksight/rls/` again |
 
 - Option "Email owners when a refresh fails" is enabled on both datasets;
   this is the monitoring for NFR-01.

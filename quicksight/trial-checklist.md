@@ -47,8 +47,10 @@
       Readers get the plain **Reader** role, not Reader Pro.
       Done 2026-12-03: three readers with role Reader (no IAM user), each
       signed in once; one reader per group, author in `management`.
-- [ ] 13. Upload `rls_rules` and apply it to **both** datasets; upload
-      `team_defaults`
+- [x] 13. Upload `rls-rules` and apply it to **both** datasets; upload
+      `team-defaults`. Done 2026-12-03: rules dataset `rls-rules` (3 rows)
+      applied as "User-based rules" to `v_kpi_all` and `v_failures_by_type`;
+      `team-defaults` uploaded as a normal dataset (3 rows, no RLS).
 - [ ] 14. Test T0: dynamic default for `pTeam`; if not available, use the
       fallback text box
 - [ ] 15. **Test T4 (most important):** a reader without a group sees no data.
