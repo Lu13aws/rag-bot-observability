@@ -13,8 +13,8 @@
 
 - [ ] Specifications 01 to 05 in `quicksight/specs/` reviewed
 - [ ] `quicksight/rls/rls-rules.csv` and `team-defaults.csv` reviewed
-- [ ] `python ingestion/compare_kpis.py` -> "Mismatches: none"
-- [ ] `bash infra/09_tag_coverage.sh` -> 0 untagged cost-relevant resources
+- [x] `python ingestion/compare_kpis.py` -> "Mismatches: none" (2026-12-03)
+- [x] `bash infra/09_tag_coverage.sh` -> 0 untagged cost-relevant resources (2026-12-03)
 - [ ] Three e-mail aliases for the readers chosen (not stored in the repository)
 - [ ] Calendar entries: 2026-12-28 export of dashboard definitions and
       screenshots (S5.2.1); 2026-12-29 cancellation at the latest
