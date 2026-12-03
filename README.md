@@ -108,12 +108,15 @@ Pricing basis: `research/notes/aws-pricing-2026-11.md`.
 ## Credential check (before each commit)
 
 This repository is public. Before each commit, check that no AWS account
-ID, ARN, access key or e-mail address is included:
+ID, ARN, access key, private key or e-mail address is included:
 
 ```bash
-python tools/check_secrets.py                    # all files git would commit
+bash tools/install_hooks.sh                      # once per clone: run the check as pre-commit hook
+python tools/check_secrets.py                    # manual run: all files git would commit
 python tools/check_secrets.py quicksight/export  # also the QuickSight export
 ```
+
+With the hook installed, a finding blocks the commit.
 
 The check scans tracked and untracked (not ignored) files, plus any extra
 files or folders given as arguments, e.g. the output of

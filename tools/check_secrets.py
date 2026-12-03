@@ -10,11 +10,15 @@ Findings:
                   AWS-managed policy ARNs (arn:aws:iam::aws:policy/...) pass
   ACCESS_KEY_ID   AWS access key ID (AKIA..., ASIA...)
   SECRET_KEY      aws_secret_access_key with a 40-character value
+  PRIVATE_KEY     PEM header of a private key (RSA, EC, OPENSSH, ...)
   EMAIL           e-mail address; example.com/.org/.net pass
   BUCKET          the real bucket name from infra/config.env (git-ignored)
 
 Matches are printed masked, so the check itself does not leak them.
 Exit code 0: no findings. Exit code 1: findings (all of them are listed).
+
+To block commits automatically, install the pre-commit hook once:
+  bash tools/install_hooks.sh
 
 Usage:
   python tools/check_secrets.py                       # repository
@@ -34,6 +38,7 @@ ARN_RE = re.compile(r"arn:aws[a-z-]*:[a-z0-9-]+:[^\s\"',)\]}]*")
 ACCESS_KEY_RE = re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b")
 SECRET_KEY_RE = re.compile(
     r"aws_secret_access_key\s*[=:]\s*[\"']?[A-Za-z0-9/+]{40}", re.IGNORECASE)
+PRIVATE_KEY_RE = re.compile(r"-{5}BEGIN (?:[A-Z]+ )?PRIVATE KEY-{5}")
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
 PLACEHOLDER_RE = re.compile(r"\$\{?[A-Za-z_]+\}?|__[A-Z_]+__|<[^>]+>")
@@ -83,6 +88,7 @@ def scan_line(line: str, bucket: str | None) -> list[tuple[str, str]]:
             found.append(("ARN", m))
     found += [("ACCESS_KEY_ID", m) for m in ACCESS_KEY_RE.findall(line)]
     found += [("SECRET_KEY", m) for m in SECRET_KEY_RE.findall(line)]
+    found += [("PRIVATE_KEY", m) for m in PRIVATE_KEY_RE.findall(line)]
     for m in EMAIL_RE.findall(line):
         if not m.lower().endswith(ALLOWED_EMAIL_DOMAINS):
             found.append(("EMAIL", m))
