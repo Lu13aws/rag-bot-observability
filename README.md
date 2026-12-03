@@ -105,6 +105,24 @@ Optional read-only reports: `infra/10_cost_report.sh` (Cost Explorer,
 0.01 USD per request) and `infra/11_inventory.sh` (resource inventory).
 Pricing basis: `research/notes/aws-pricing-2026-11.md`.
 
+## Credential check (before each commit)
+
+This repository is public. Before each commit, check that no AWS account
+ID, ARN, access key or e-mail address is included:
+
+```bash
+python tools/check_secrets.py                    # all files git would commit
+python tools/check_secrets.py quicksight/export  # also the QuickSight export
+```
+
+The check scans tracked and untracked (not ignored) files, plus any extra
+files or folders given as arguments, e.g. the output of
+`describe-dashboard-definition`. Placeholders such as `${ACCOUNT_ID}` or
+`__BUCKET__`, AWS-managed policy ARNs and `example.com` addresses are
+allowed. If `infra/config.env` exists, the real bucket name is checked too.
+On findings it lists each one (file, line, type, masked value) and exits
+with code 1.
+
 ## Author
 Luciano Sulaimon, Business Analyst / Requirements Engineer
 [LinkedIn or website]
