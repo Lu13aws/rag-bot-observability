@@ -39,8 +39,9 @@
 - [x] 10. Datasets `v_kpi_all` and `v_failures_by_type` in SPICE; rows
       13,734 and 2,176 (13,734 incl. 54 KPI-04 day rows without a value:
       no rated queries in that selection). Done 2026-12-03, 100 % imported.
-- [ ] 11. Refresh schedule daily 07:00 / 07:05 Europe/Zurich, e-mail on
-      failure (`specs/05-refresh.md`)
+- [x] 11. Refresh schedule daily 07:00 / 07:05 Europe/Zurich, e-mail on
+      failure (`specs/05-refresh.md`). Done 2026-12-03: full refresh, both
+      datasets, "Email owners when a refresh fails" enabled.
 - [x] 12. Groups `team-a`, `team-b`, `management`; three readers invited,
       **each in exactly one group**; author in `management` (test T7).
       Readers get the plain **Reader** role, not Reader Pro.
