@@ -41,9 +41,11 @@
       no rated queries in that selection). Done 2026-12-03, 100 % imported.
 - [ ] 11. Refresh schedule daily 07:00 / 07:05 Europe/Zurich, e-mail on
       failure (`specs/05-refresh.md`)
-- [ ] 12. Groups `team-a`, `team-b`, `management`; three readers invited,
+- [x] 12. Groups `team-a`, `team-b`, `management`; three readers invited,
       **each in exactly one group**; author in `management` (test T7).
       Readers get the plain **Reader** role, not Reader Pro.
+      Done 2026-12-03: three readers with role Reader (no IAM user), each
+      signed in once; one reader per group, author in `management`.
 - [ ] 13. Upload `rls_rules` and apply it to **both** datasets; upload
       `team_defaults`
 - [ ] 14. Test T0: dynamic default for `pTeam`; if not available, use the

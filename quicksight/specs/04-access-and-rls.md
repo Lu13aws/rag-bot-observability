@@ -29,6 +29,9 @@ data (need-to-know principle).
   row-level security is active.
 - Reader accounts use e-mail aliases of the author. **E-mail addresses are
   not stored in this repository.**
+- Roles (AWS Quick names): readers have the role **Reader**, not Reader Pro
+  (Pro roles trigger the infrastructure fee after the trial). The author
+  has Admin Pro (Enterprise) during the trial.
 
 ## Row-level security rules
 
