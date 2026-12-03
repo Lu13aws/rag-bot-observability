@@ -26,11 +26,14 @@ All data is synthetic.
 | 3 | Glue job: JSON to Parquet/Snappy, partitioned by `dt` | implemented |
 | 4 | S3 `processed/` and Glue Data Catalog | implemented |
 | 5 | Athena tables and KPI reference views (`sql/`) | implemented |
-| 6 | QuickSight dashboards (SPICE, row-level security, refresh) | planned (QuickSight) |
+| 6a | QuickSight datasets in SPICE, daily refresh, row-level security | set up, tests pending |
+| 6b | QuickSight dashboards | planned |
 
 Flow: synthetic logs -> S3 raw -> Glue (Parquet) -> S3 processed -> Athena
 views -> QuickSight. The QuickSight part is specified in `quicksight/specs/`
-and will be built during the QuickSight free trial.
+and is being built during the QuickSight free trial (started 2026-12-03,
+cancelled no later than 2026-12-29); progress is tracked in
+`quicksight/trial-checklist.md`.
 
 ## KPIs
 Response time (p95), error rate, share of queries without sources,
@@ -45,8 +48,9 @@ period and dimension combination (`ingestion/compare_kpis.py`).
 - [x] Synthetic sample data
 - [x] Pipeline (S3, Glue, Athena)
 - [ ] QuickSight dashboard
-- [ ] Row-level security and refresh
-- [ ] UAT and governance notes
+- [ ] Row-level security and refresh (set up; tests pending)
+- [ ] UAT and governance notes (UAT test cases drafted, not executed)
+- [x] Credential check as pre-commit hook
 
 ## Data
 Only synthetic data. No personal data.
@@ -104,6 +108,13 @@ bash infra/09_tag_coverage.sh      # exit code 1 if a cost-relevant resource is 
 Optional read-only reports: `infra/10_cost_report.sh` (Cost Explorer,
 0.01 USD per request) and `infra/11_inventory.sh` (resource inventory).
 Pricing basis: `research/notes/aws-pricing-2026-11.md`.
+
+After testing (not run yet):
+
+| Script | Step |
+|---|---|
+| `infra/12_quicksight_export.sh` | Read-only export of the QuickSight dashboard, analysis and dataset definitions before the trial is cancelled; account ID, e-mail addresses and bucket name are masked |
+| `infra/13_teardown.sh` | List all project resources by tag and delete them; dry run by default, `--execute` asks for confirmation per resource |
 
 ## Credential check (before each commit)
 
