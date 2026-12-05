@@ -17,3 +17,9 @@ DATA_CACHE_CONFIG = {
 
 # No example dashboards and datasets.
 SUPERSET_LOAD_EXAMPLES = False
+
+# Debugging: SUPERSET_LOG_QUERIES=1 in superset/.env prints every SQL query
+# sent to Athena to the container log.
+if os.environ.get("SUPERSET_LOG_QUERIES") == "1":
+    def QUERY_LOGGER(database, query, schema=None, *args, **kwargs):  # noqa: N802
+        print(f"QUERY_LOG {' '.join(str(query).split())}", flush=True)
