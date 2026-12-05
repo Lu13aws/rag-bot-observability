@@ -1,0 +1,22 @@
+# Local Superset for the dashboards (S3.1.1). Not for production.
+# Start with: bash superset/setup.sh
+services:
+  superset:
+    build: .
+    image: rag-bot-obs-superset:6.1.0
+    ports:
+      - "127.0.0.1:8088:8088"   # reachable from this machine only
+    env_file:
+      - .env       # SUPERSET_SECRET_KEY, ADMIN_PASSWORD (git-ignored)
+      - .env.aws   # keys of the least-privilege IAM user only (git-ignored)
+    environment:
+      AWS_DEFAULT_REGION: eu-central-1
+      SUPERSET_CONFIG_PATH: /app/pythonpath/superset_config.py
+      TZ: Europe/Zurich
+    volumes:
+      - ./superset_config.py:/app/pythonpath/superset_config.py:ro
+      - superset_home:/app/superset_home
+    restart: unless-stopped
+
+volumes:
+  superset_home:

@@ -86,5 +86,7 @@ render() {
       -e "s|__BUDGET_USD__|${BUDGET_USD:-50}|g" \
       -e "s|__ROLE_ARN__|${ROLE_ARN:-}|g" \
       -e "s|__GLUE_VERSION__|${GLUE_VERSION:-5.0}|g" \
+      -e "s|__REGION__|${AWS_REGION}|g" \
+      -e "s|__GLUE_DATABASE__|${GLUE_DATABASE:-}|g" \
       "$1" > "$2"
 }

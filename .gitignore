@@ -8,6 +8,8 @@ __pycache__/
 *.pem
 infra/config.env
 infra/.rendered/
+superset/.env
+superset/.env.aws
 
 # Synthetic sample data: only one example day is committed.
 # Regenerate the full set with: python ingestion/generate_sample_logs.py
