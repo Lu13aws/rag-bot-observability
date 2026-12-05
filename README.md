@@ -1,6 +1,6 @@
 # rag-bot-observability
 
-Requirements-first KPI monitoring for a RAG assistant on AWS: S3, Glue, Athena and QuickSight dashboards.
+Requirements-first KPI monitoring for a RAG assistant on AWS: S3, Glue and Athena, with management dashboards (BI tool being re-evaluated after QuickSight).
 
 > Status: work in progress
 
@@ -15,7 +15,7 @@ All data is synthetic.
 1. Requirements and stakeholder needs: `docs/01-requirements.md`
 2. KPI definitions: `docs/02-kpi-catalog.md`
 3. Data pipeline: logs -> S3 -> Glue -> Athena
-4. Dashboards in Amazon QuickSight
+4. Dashboards (planned in Amazon QuickSight; BI tool being re-evaluated)
 5. Validation and acceptance testing
 
 ## Architecture
@@ -27,14 +27,17 @@ All data is synthetic.
 | 3 | Glue job: JSON to Parquet/Snappy, partitioned by `dt` | implemented |
 | 4 | S3 `processed/` and Glue Data Catalog | implemented |
 | 5 | Athena tables and KPI reference views (`sql/`) | implemented |
-| 6a | QuickSight datasets in SPICE, daily refresh, row-level security | set up, tests pending |
-| 6b | QuickSight dashboards | planned |
+| 6a | QuickSight datasets in SPICE, daily refresh, row-level security | built, exported, QuickSight cancelled; not tested |
+| 6b | Dashboards | open, BI tool being re-evaluated |
 
 Flow: synthetic logs -> S3 raw -> Glue (Parquet) -> S3 processed -> Athena
-views -> QuickSight. The QuickSight part is specified in `quicksight/specs/`
-and is being built during the QuickSight free trial (started 2026-12-03,
-cancelled no later than 2026-12-29); progress is tracked in
-`quicksight/trial-checklist.md`.
+views -> BI tool. The dashboards are specified in `quicksight/specs/`.
+QuickSight was subscribed on 2026-12-03 for its free trial, but the trial
+was not applied and the infrastructure fee was charged. After the datasets
+were built and exported (`quicksight/export/`), QuickSight was
+unsubscribed on 2026-12-05, before any dashboard was built. Details:
+`quicksight/trial-checklist.md` and `research/notes/aws-pricing-2026-11.md`
+("Actual billing"). The BI tool for the dashboards is being re-evaluated.
 
 ## KPIs
 Response time (p95), error rate, share of queries without sources,
@@ -48,8 +51,8 @@ period and dimension combination (`ingestion/compare_kpis.py`).
 - [x] Fill in requirements and KPI targets
 - [x] Synthetic sample data
 - [x] Pipeline (S3, Glue, Athena)
-- [ ] QuickSight dashboard
-- [ ] Row-level security and refresh (set up; tests pending)
+- [ ] Dashboards (QuickSight cancelled because of charges; BI tool being re-evaluated)
+- [ ] Row-level security and refresh (built in QuickSight and exported; not tested)
 - [ ] UAT and governance notes (UAT test cases drafted, not executed)
 - [x] Credential check as pre-commit hook
 
@@ -110,12 +113,12 @@ Optional read-only reports: `infra/10_cost_report.sh` (Cost Explorer,
 0.01 USD per request) and `infra/11_inventory.sh` (resource inventory).
 Pricing basis: `research/notes/aws-pricing-2026-11.md`.
 
-After testing (not run yet):
+After testing:
 
-| Script | Step |
-|---|---|
-| `infra/12_quicksight_export.sh` | Read-only export of the QuickSight dashboard, analysis and dataset definitions before the trial is cancelled; account ID, e-mail addresses and bucket name are masked |
-| `infra/13_teardown.sh` | List all project resources by tag and delete them; dry run by default, `--execute` asks for confirmation per resource |
+| Script | Step | Status |
+|---|---|---|
+| `infra/12_quicksight_export.sh` | Read-only export of the QuickSight dashboard, analysis and dataset definitions before QuickSight is cancelled; account ID, e-mail addresses and bucket name are masked | run on 2026-12-05 (`quicksight/export/`) |
+| `infra/13_teardown.sh` | List all project resources by tag and delete them; dry run by default, `--execute` asks for confirmation per resource | not run yet |
 
 ## Credential check (before each commit)
 
