@@ -9,12 +9,14 @@
 #      API, project region and us-east-1). Read-only.
 #   2. Delete the known project resources, in this order:
 #      Athena workgroup -> Glue job -> Glue database (incl. tables and views)
-#      -> S3 bucket (all objects, then the bucket) -> IAM role -> budget.
+#      -> S3 bucket (all objects, then the bucket) -> IAM role -> IAM user
+#      of the local Superset (access keys, inline policy) -> budget.
 #      Resources that do not exist are skipped.
 #   3. Tagged resources not covered by step 2 are only listed, never deleted.
 #
-# Not covered here: QuickSight export and cancellation of the trial (done
-# separately, see quicksight/trial-checklist.md); the cost allocation tag;
+# Not covered here: the local Superset (no AWS cost; remove it with
+# "docker compose -f superset/docker-compose.yml down -v" and delete the
+# local AWS profile rag-bot-obs-superset); the cost allocation tag;
 # the shared CloudWatch log groups /aws-glue/* (shared with other workloads).
 # The account ID is masked in all output.
 #
@@ -31,6 +33,7 @@ fi
 
 ACCOUNT_ID="$(account_id)"
 BUDGET_NAME="${PROJECT}-monthly"
+SUPERSET_USER="superset-${PROJECT}"
 mask() { sed "s/${ACCOUNT_ID}/<account-id>/g"; }
 
 # confirm <resource name>: in execute mode, the user must type the name.
@@ -59,6 +62,8 @@ for r in "$AWS_REGION" us-east-1; do
 done
 echo "-- IAM role (global, not listed by the tagging API)"
 if exists aws iam get-role --role-name "$GLUE_ROLE"; then echo "  $GLUE_ROLE"; fi
+echo "-- IAM user (global, not listed by the tagging API)"
+if exists aws iam get-user --user-name "$SUPERSET_USER"; then echo "  $SUPERSET_USER"; fi
 
 echo
 echo "== 2. Delete project resources"
@@ -107,6 +112,23 @@ if exists aws iam get-role --role-name "$GLUE_ROLE"; then
       run aws iam delete-role-policy --role-name "$GLUE_ROLE" --policy-name "$name"
     done
     run aws iam delete-role --role-name "$GLUE_ROLE"
+  fi
+else echo "  not found, skipped"; fi
+
+echo "-- IAM user $SUPERSET_USER (delete access keys and inline policies first)"
+if exists aws iam get-user --user-name "$SUPERSET_USER"; then
+  if confirm "$SUPERSET_USER"; then
+    for key in $(aws iam list-access-keys --user-name "$SUPERSET_USER" \
+                   --query 'AccessKeyMetadata[].AccessKeyId' --output text | tr -d '\r'); do
+      # the printed command shows the access key ID masked
+      run aws iam delete-access-key --user-name "$SUPERSET_USER" --access-key-id "$key" \
+        2> >(sed -E 's/(AKIA|ASIA)[A-Z0-9]{12}/\1************/g' >&2)
+    done
+    for name in $(aws iam list-user-policies --user-name "$SUPERSET_USER" \
+                    --query 'PolicyNames[]' --output text | tr -d '\r'); do
+      run aws iam delete-user-policy --user-name "$SUPERSET_USER" --policy-name "$name"
+    done
+    run aws iam delete-user --user-name "$SUPERSET_USER"
   fi
 else echo "  not found, skipped"; fi
 
