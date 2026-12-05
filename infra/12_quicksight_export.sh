@@ -16,7 +16,8 @@ source "$(dirname "$0")/lib.sh"
 
 ACCOUNT_ID="$(account_id)"
 OUT="quicksight/export"
-QS=(aws quicksight --aws-account-id "$ACCOUNT_ID")
+QS=(aws quicksight)
+ACC=(--aws-account-id "$ACCOUNT_ID")  # must follow the operation name
 EMAIL_RE='[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
 ACCOUNT_RE='(^|[^0-9])[0-9]{12}([^0-9]|$)'
 
@@ -44,26 +45,26 @@ list_ids() {
 mkdir -p "$OUT/dashboards" "$OUT/analyses" "$OUT/datasets"
 
 echo "== Dashboards"
-for id in $(list_ids 'DashboardSummaryList[].DashboardId' "${QS[@]}" list-dashboards); do
-  export_json "$OUT/dashboards/$id.json" "${QS[@]}" describe-dashboard-definition --dashboard-id "$id"
+for id in $(list_ids 'DashboardSummaryList[].DashboardId' "${QS[@]}" list-dashboards "${ACC[@]}"); do
+  export_json "$OUT/dashboards/$id.json" "${QS[@]}" describe-dashboard-definition "${ACC[@]}" --dashboard-id "$id"
 done
 
 echo "== Analyses"
-for id in $(list_ids 'AnalysisSummaryList[?Status!=`DELETED`].AnalysisId' "${QS[@]}" list-analyses); do
-  export_json "$OUT/analyses/$id.json" "${QS[@]}" describe-analysis-definition --analysis-id "$id"
+for id in $(list_ids 'AnalysisSummaryList[?Status!=`DELETED`].AnalysisId' "${QS[@]}" list-analyses "${ACC[@]}"); do
+  export_json "$OUT/analyses/$id.json" "${QS[@]}" describe-analysis-definition "${ACC[@]}" --analysis-id "$id"
 done
 
 echo "== Datasets"
-for id in $(list_ids 'DataSetSummaries[].DataSetId' "${QS[@]}" list-data-sets); do
-  export_json "$OUT/datasets/$id.json" "${QS[@]}" describe-data-set --data-set-id "$id"
-  export_json "$OUT/datasets/$id.refresh-schedules.json" "${QS[@]}" list-refresh-schedules --data-set-id "$id"
+for id in $(list_ids 'DataSetSummaries[].DataSetId' "${QS[@]}" list-data-sets "${ACC[@]}"); do
+  export_json "$OUT/datasets/$id.json" "${QS[@]}" describe-data-set "${ACC[@]}" --data-set-id "$id"
+  export_json "$OUT/datasets/$id.refresh-schedules.json" "${QS[@]}" list-refresh-schedules "${ACC[@]}" --data-set-id "$id"
 done
 
 echo "== Groups (names only)"
 if [[ "$DRY_RUN" == "1" ]]; then
-  run "${QS[@]}" list-groups --namespace default --query 'GroupList[].GroupName' --output text
+  run "${QS[@]}" list-groups "${ACC[@]}" --namespace default --query 'GroupList[].GroupName' --output text
 else
-  run "${QS[@]}" list-groups --namespace default --query 'GroupList[].GroupName' --output text \
+  run "${QS[@]}" list-groups "${ACC[@]}" --namespace default --query 'GroupList[].GroupName' --output text \
     | tr '\t' '\n' | tr -d '\r' > "$OUT/groups.txt"
 fi
 
