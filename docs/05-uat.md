@@ -1,9 +1,10 @@
 # User acceptance test (UAT)
 
 > **Status: Draft, not executed.** Test cases for story S4.1.1 (#34). They
-> are executed during the QuickSight free trial and must be completed before
-> 2026-12-29. The columns "Result" and "Evidence" are filled in only during
-> execution.
+> were planned for the QuickSight free trial (until 2026-12-29). QuickSight
+> was unsubscribed on 2026-12-05 because of unexpected charges, before any
+> dashboard was built; the BI tool for the dashboards is being re-evaluated.
+> The columns "Result" and "Evidence" are filled in only during execution.
 
 ## Scope
 

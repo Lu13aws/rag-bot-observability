@@ -79,7 +79,7 @@ Sources: AWS Price List API `AmazonQuickSight/eu-central-1` (publication date
 The pages do not state clearly whether a BI-only account without Pro users
 and without topics avoids the fee after the trial.
 
-**Resolution (2026-12-03):** the welcome e-mail sent by AWS Quick at the
+**Resolution (2026-12-03), contradicted by the actual billing below:** the welcome e-mail sent by AWS Quick at the
 start of the trial states the conditions explicitly:
 
 - The subscribing user is created with the **Admin Pro (Enterprise)** role.
@@ -96,6 +96,40 @@ terms: "30 days | Up to 25 users per account | Subscription fee +
 infrastructure fee waived"; "No credit card required to begin". It does
 not describe how to cancel. In the console: Manage account -> Account
 settings -> Unsubscribe, which deletes all resources, datasets and users.
+
+**Actual billing (2026-12-03 to 2026-12-05): the trial was not applied.**
+Cost Explorer, service Amazon QuickSight, grouped by usage type, record
+type "Usage" only (no credit):
+
+| Date | Usage types | Cost |
+|---|---|---|
+| 2026-12-03 (from the afternoon) | Infrastructure fee (Q-QS-Fee), Author Pro, Reader | 3.62 USD |
+| 2026-12-04 | Infrastructure fee for about 23 hours (7.73 USD), Author Pro for about 12 hours, then the standard Enterprise user role (Admin), Reader | 9.01 USD |
+| 2026-12-05 | Not posted when this note was written | open |
+
+- The author was switched from Admin Pro to the standard Admin role on
+  2026-12-04, as the welcome e-mail recommends. Only the user charge
+  changed; the infrastructure fee continued. No other user had a Pro role,
+  no topics or Q&A were enabled.
+- Quick resources are not taggable, so the tag-filtered project budget did
+  not alert. The charges were found by a manual Cost Explorer check.
+- The definitions of the built datasets were exported
+  (`quicksight/export/`) and Quick was **unsubscribed on 2026-12-05**.
+- Probable cause (not confirmed by AWS): the account already had a
+  QuickSight subscription in May 2026 (the QuickSight service role and
+  policies in IAM date from 2026-05-25). A free trial is presumably granted
+  only once per account; the welcome e-mail still confirmed the trial.
+- An AWS Support case asking for the reason and a refund is open.
+
+**Lessons learned:**
+
+- Before subscribing, check whether the account had an earlier QuickSight
+  subscription (for example an existing IAM role
+  `aws-quicksight-service-role-v0`). If so, do not rely on a free trial.
+- Check Cost Explorer for the service after the first day; do not rely on
+  the welcome e-mail or the pricing page.
+- Services that cannot be tagged need their own budget filtered on the
+  service, not only the tag-filtered project budget.
 
 ### AWS Budgets
 
@@ -117,7 +151,7 @@ Source: [AWS Budgets pricing](https://aws.amazon.com/aws-cost-management/aws-bud
 | Glue crawler | Not used (table defined with DDL instead) | 0 USD |
 | Data Catalog | Far below the free tier | 0 USD |
 | Athena | Even at 10 MB per query, 1,000 queries | about 0.05 USD |
-| Quick Sight in trial | 1 Author, up to 3 Readers | 0 USD |
+| Quick Sight in trial | 1 Author, up to 3 Readers | 0 USD (estimate; not what happened, see "Actual billing") |
 | **Total with trial** | | **< 1 USD** |
 | Quick Sight without trial | 24 + 3 × 3 USD | about 34 USD in total |
 | Worst case | Infrastructure fee applies | about 284 USD, above the limit |
@@ -147,5 +181,7 @@ Source: [AWS Budgets pricing](https://aws.amazon.com/aws-cost-management/aws-bud
 
 - Whether the AWS account is eligible for the 200 USD free tier credits
   (account created after 2025-07-15).
-- Resolved: infrastructure-fee trigger after the Quick Sight trial (see
-  "Resolution (2026-12-03)" above). Still avoided by the trial-only decision.
+- Infrastructure-fee trigger: the "Resolution (2026-12-03)" above did not
+  hold. The fee was charged from the first day although the welcome e-mail
+  confirmed the trial (see "Actual billing"). Reason pending with AWS
+  Support.

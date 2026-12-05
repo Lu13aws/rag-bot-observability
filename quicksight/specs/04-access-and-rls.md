@@ -31,7 +31,12 @@ data (need-to-know principle).
   not stored in this repository.**
 - Roles (AWS Quick names): readers have the role **Reader**, not Reader Pro
   (Pro roles trigger the infrastructure fee after the trial). The author
-  has Admin Pro (Enterprise) during the trial.
+  had Admin Pro (Enterprise) at the start and the standard Admin role from
+  2026-12-04.
+- Export note: in the Quick API, the row-level security of a dataset is
+  returned under `SemanticModelConfiguration` ->
+  `RowLevelPermissionConfiguration`, not in the top-level field
+  `RowLevelPermissionDataSet` (see `quicksight/export/`).
 
 ## Row-level security rules
 

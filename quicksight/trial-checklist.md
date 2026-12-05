@@ -1,11 +1,15 @@
 # QuickSight trial checklist
 
-> **Plan.** Nothing in this checklist has been executed yet. Boxes are
-> ticked only when a step has actually been done.
+> **Stopped on 2026-12-05.** The free trial was not applied: Quick charged
+> the infrastructure fee from the first day (details and probable cause:
+> `research/notes/aws-pricing-2026-11.md`, "Actual billing"). The datasets
+> were exported (`quicksight/export/`) and Quick was unsubscribed. Steps 14
+> to 23 were not done. Boxes are ticked only when a step has actually been
+> done.
 
 - Trial start: 2026-12-03
-- Trial length: 30 days (until about 2027-01-02)
-- **Cancellation no later than 2026-12-29**
+- Planned trial length: 30 days (until about 2027-01-02)
+- Planned cancellation no later than 2026-12-29; **actual: 2026-12-05**
 - All QuickSight actions are done by the author in the console. Commands that
   read from or export QuickSight are run only after explicit approval.
 
@@ -18,6 +22,10 @@
 - [ ] Three e-mail aliases for the readers chosen (not stored in the repository)
 - [ ] Calendar entries: 2026-12-28 export of dashboard definitions and
       screenshots (S5.2.1); 2026-12-29 cancellation at the latest
+- [ ] Added after the fact (missing check): the account had no earlier
+      QuickSight subscription, e.g. no IAM role
+      `aws-quicksight-service-role-v0`. Otherwise no free trial can be
+      expected.
 
 ## Day 1 (2026-12-03, QuickSight console)
 
@@ -51,12 +59,16 @@
       `team-defaults`. Done 2026-12-03: rules dataset `rls-rules` (3 rows)
       applied as "User-based rules" to `v_kpi_all` and `v_failures_by_type`;
       `team-defaults` uploaded as a normal dataset (3 rows, no RLS).
+- [x] Cost check after day 1 (added 2026-12-04): Cost Explorer showed the
+      full infrastructure fee and no trial credit. The author was switched
+      to the standard Admin role on 2026-12-04; the fee continued.
 - [ ] 14. Test T0: dynamic default for `pTeam`; if not available, use the
-      fallback text box
+      fallback text box. Not done (subscription cancelled).
 - [ ] 15. **Test T4 (most important):** a reader without a group sees no data.
-      If this fails, stop and do not continue with readers.
+      If this fails, stop and do not continue with readers. Not done
+      (subscription cancelled).
 
-## Sprint 3 (2026-12-09 to 2026-12-22)
+## Sprint 3 (2026-12-09 to 2026-12-22): not done, subscription cancelled
 
 - [ ] 16. Management sheet per `specs/01-management-overview.md`, accepted (#26)
 - [ ] 17. Operations sheet per `specs/02-operations.md`, incl. the Team A
@@ -65,19 +77,22 @@
 - [ ] 19. Row-level security tests T1 to T7 per `specs/04-access-and-rls.md` (#30)
 - [ ] 20. Refresh history "Completed", rows 13,734 / 2,176 (#31)
 - [ ] When publishing dashboards: dashboard Q&A stays **off**
-- [ ] Optional safety net: switch the author from Admin Pro to the standard
-      Admin role (avoids the infrastructure fee if the cancellation is missed)
+- [x] Optional safety net: switch the author from Admin Pro to the standard
+      Admin role. Done 2026-12-04; it did not stop the infrastructure fee.
 - [ ] 21. After each step: update the spec to what was actually built, set
       its status to "Implemented", then set the story to Done
 - [ ] 22. Weekly: project budget and Cost Explorer; QuickSight 0 USD during
       the trial, all other project cost below 1 USD (NFR-03)
 
-## Before the cancellation (2026-12-28 to 2026-12-29 at the latest)
+## Before the cancellation (done early, on 2026-12-05)
 
-- [ ] 23. UAT completed with protocol (#34)
-- [ ] 24. Dashboard definitions exported with `describe-dashboard-definition`
-      (only after approval) and screenshots stored in `quicksight/` (#47)
-- [ ] 25. QuickSight cancelled, **no later than 2026-12-29** (#47):
-      Manage account -> Account settings -> Unsubscribe. This deletes all
-      resources, datasets and users, so step 24 must be done first.
+- [ ] 23. UAT completed with protocol (#34). Not done (subscription
+      cancelled).
+- [x] 24. Definitions exported with `infra/12_quicksight_export.sh` (#47).
+      Done 2026-12-05: no dashboards or analyses existed; the four datasets
+      (incl. row-level security and refresh schedules) and the group names
+      are in `quicksight/export/`. No screenshots.
+- [x] 25. QuickSight cancelled (#47): Manage account -> Account settings ->
+      Unsubscribe. Done 2026-12-05; status `UNSUBSCRIBED` confirmed with
+      `describe-account-subscription`.
 - [ ] 26. Billing shows no QuickSight charges after the cancellation (NFR-03)
