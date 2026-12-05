@@ -1,0 +1,267 @@
+{
+    "Status": 200,
+    "DataSet": {
+        "Arn": "arn:aws:quicksight:eu-central-1:<account-id>:dataset/a61f7ccf-a9ba-4e84-9d94-80276968fd76",
+        "DataSetId": "a61f7ccf-a9ba-4e84-9d94-80276968fd76",
+        "Name": "v_kpi_all",
+        "CreatedTime": "2026-12-03T15:55:09.150000+01:00",
+        "LastUpdatedTime": "2026-12-05T07:03:33.024000+01:00",
+        "PhysicalTableMap": {
+            "9c163e2c-e8f7-47cc-a51e-2d5ee2fa1633": {
+                "RelationalTable": {
+                    "DataSourceArn": "arn:aws:quicksight:eu-central-1:<account-id>:datasource/e1b3b49e-a128-435f-8cf1-443a0567b3ef",
+                    "Catalog": "AwsDataCatalog",
+                    "Schema": "rag_bot_obs",
+                    "Name": "v_kpi_all",
+                    "InputColumns": [
+                        {
+                            "Name": "kpi_id",
+                            "Id": "v_kpi_all-kpi_id-de1c1b",
+                            "Type": "STRING"
+                        },
+                        {
+                            "Name": "grain",
+                            "Id": "v_kpi_all-grain-42fc8f",
+                            "Type": "STRING"
+                        },
+                        {
+                            "Name": "period_label",
+                            "Id": "v_kpi_all-period_la-a08aad",
+                            "Type": "STRING"
+                        },
+                        {
+                            "Name": "period_start",
+                            "Id": "v_kpi_all-period_st-35b416",
+                            "Type": "DATETIME"
+                        },
+                        {
+                            "Name": "period_end",
+                            "Id": "v_kpi_all-period_en-79e733",
+                            "Type": "DATETIME"
+                        },
+                        {
+                            "Name": "is_complete_period",
+                            "Id": "v_kpi_all-is_comple-4bc26c",
+                            "Type": "BOOLEAN"
+                        },
+                        {
+                            "Name": "user_group",
+                            "Id": "v_kpi_all-user_grou-6f99bd",
+                            "Type": "STRING"
+                        },
+                        {
+                            "Name": "model_id",
+                            "Id": "v_kpi_all-model_id-47f1a9",
+                            "Type": "STRING"
+                        },
+                        {
+                            "Name": "app_version",
+                            "Id": "v_kpi_all-app_versi-9e1dd6",
+                            "Type": "STRING"
+                        },
+                        {
+                            "Name": "numerator",
+                            "Id": "v_kpi_all-numerator-05a8f2",
+                            "Type": "DECIMAL",
+                            "SubType": "FLOAT"
+                        },
+                        {
+                            "Name": "denominator",
+                            "Id": "v_kpi_all-denominat-63536f",
+                            "Type": "DECIMAL",
+                            "SubType": "FLOAT"
+                        },
+                        {
+                            "Name": "kpi_value",
+                            "Id": "v_kpi_all-kpi_value-4cb620",
+                            "Type": "DECIMAL",
+                            "SubType": "FLOAT"
+                        },
+                        {
+                            "Name": "sample_size",
+                            "Id": "v_kpi_all-sample_si-038aa5",
+                            "Type": "INTEGER"
+                        },
+                        {
+                            "Name": "min_sample",
+                            "Id": "v_kpi_all-min_sampl-b77e08",
+                            "Type": "INTEGER"
+                        },
+                        {
+                            "Name": "target_grain",
+                            "Id": "v_kpi_all-target_gr-7b148a",
+                            "Type": "STRING"
+                        },
+                        {
+                            "Name": "target_operator",
+                            "Id": "v_kpi_all-target_op-8fd3cb",
+                            "Type": "STRING"
+                        },
+                        {
+                            "Name": "target_value",
+                            "Id": "v_kpi_all-target_va-43ce41",
+                            "Type": "DECIMAL",
+                            "SubType": "FLOAT"
+                        },
+                        {
+                            "Name": "is_evaluated",
+                            "Id": "v_kpi_all-is_evalua-171b91",
+                            "Type": "BOOLEAN"
+                        },
+                        {
+                            "Name": "target_breached",
+                            "Id": "v_kpi_all-target_br-e90850",
+                            "Type": "BOOLEAN"
+                        }
+                    ]
+                }
+            }
+        },
+        "OutputColumns": [
+            {
+                "Name": "kpi_id",
+                "Id": "v_kpi_all-kpi_id-de1c1b",
+                "Type": "STRING"
+            },
+            {
+                "Name": "grain",
+                "Id": "v_kpi_all-grain-42fc8f",
+                "Type": "STRING"
+            },
+            {
+                "Name": "period_label",
+                "Id": "v_kpi_all-period_la-a08aad",
+                "Type": "STRING"
+            },
+            {
+                "Name": "period_start",
+                "Id": "v_kpi_all-period_st-35b416",
+                "Type": "DATETIME"
+            },
+            {
+                "Name": "period_end",
+                "Id": "v_kpi_all-period_en-79e733",
+                "Type": "DATETIME"
+            },
+            {
+                "Name": "is_complete_period",
+                "Id": "v_kpi_all-is_comple-4bc26c",
+                "Type": "INTEGER"
+            },
+            {
+                "Name": "user_group",
+                "Id": "v_kpi_all-user_grou-6f99bd",
+                "Type": "STRING"
+            },
+            {
+                "Name": "model_id",
+                "Id": "v_kpi_all-model_id-47f1a9",
+                "Type": "STRING"
+            },
+            {
+                "Name": "app_version",
+                "Id": "v_kpi_all-app_versi-9e1dd6",
+                "Type": "STRING"
+            },
+            {
+                "Name": "numerator",
+                "Id": "v_kpi_all-numerator-05a8f2",
+                "Type": "DECIMAL",
+                "SubType": "FLOAT"
+            },
+            {
+                "Name": "denominator",
+                "Id": "v_kpi_all-denominat-63536f",
+                "Type": "DECIMAL",
+                "SubType": "FLOAT"
+            },
+            {
+                "Name": "kpi_value",
+                "Id": "v_kpi_all-kpi_value-4cb620",
+                "Type": "DECIMAL",
+                "SubType": "FLOAT"
+            },
+            {
+                "Name": "sample_size",
+                "Id": "v_kpi_all-sample_si-038aa5",
+                "Type": "INTEGER"
+            },
+            {
+                "Name": "min_sample",
+                "Id": "v_kpi_all-min_sampl-b77e08",
+                "Type": "INTEGER"
+            },
+            {
+                "Name": "target_grain",
+                "Id": "v_kpi_all-target_gr-7b148a",
+                "Type": "STRING"
+            },
+            {
+                "Name": "target_operator",
+                "Id": "v_kpi_all-target_op-8fd3cb",
+                "Type": "STRING"
+            },
+            {
+                "Name": "target_value",
+                "Id": "v_kpi_all-target_va-43ce41",
+                "Type": "DECIMAL",
+                "SubType": "FLOAT"
+            },
+            {
+                "Name": "is_evaluated",
+                "Id": "v_kpi_all-is_evalua-171b91",
+                "Type": "INTEGER"
+            },
+            {
+                "Name": "target_breached",
+                "Id": "v_kpi_all-target_br-e90850",
+                "Type": "INTEGER"
+            }
+        ],
+        "ImportMode": "SPICE",
+        "ConsumedSpiceCapacityInBytes": 4991802,
+        "DataPrepConfiguration": {
+            "SourceTableMap": {
+                "a47c16e2-6200-4318-a52f-f4d3292da60d": {
+                    "PhysicalTableId": "9c163e2c-e8f7-47cc-a51e-2d5ee2fa1633"
+                }
+            },
+            "TransformStepMap": {
+                "08238a94-da6b-4a19-bfe2-31b5091b363b": {
+                    "ImportTableStep": {
+                        "Alias": "v_kpi_all",
+                        "Source": {
+                            "SourceTableId": "a47c16e2-6200-4318-a52f-f4d3292da60d"
+                        }
+                    }
+                }
+            },
+            "DestinationTableMap": {
+                "3238a42c-44fd-40aa-8aab-b461c18de6d8": {
+                    "Alias": "Destination Table 1",
+                    "Source": {
+                        "TransformOperationId": "08238a94-da6b-4a19-bfe2-31b5091b363b"
+                    }
+                }
+            }
+        },
+        "SemanticModelConfiguration": {
+            "TableMap": {
+                "820b6423-23b4-4adf-9e01-b0a5cef1bcf9": {
+                    "Alias": "Semantic Table 1",
+                    "DestinationTableId": "3238a42c-44fd-40aa-8aab-b461c18de6d8",
+                    "RowLevelPermissionConfiguration": {
+                        "RowLevelPermissionDataSet": {
+                            "Namespace": "default",
+                            "Arn": "arn:aws:quicksight:eu-central-1:<account-id>:dataset/79280e83-f5ae-46b5-afe0-5972b1da8fa5",
+                            "PermissionPolicy": "GRANT_ACCESS",
+                            "FormatVersion": "VERSION_1",
+                            "Status": "ENABLED"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "RequestId": "b385e212-9d3a-407f-a1b8-e8582186cba8"
+}

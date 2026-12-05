@@ -1,0 +1,179 @@
+{
+    "Status": 200,
+    "DataSet": {
+        "Arn": "arn:aws:quicksight:eu-central-1:<account-id>:dataset/ce9bf1b0-a5a6-449a-ae17-057a2d779a9c",
+        "DataSetId": "ce9bf1b0-a5a6-449a-ae17-057a2d779a9c",
+        "Name": "v_failures_by_type",
+        "CreatedTime": "2026-12-03T16:01:45.365000+01:00",
+        "LastUpdatedTime": "2026-12-05T07:08:34.879000+01:00",
+        "PhysicalTableMap": {
+            "d4751cee-0cbe-4507-8baf-574e4744b8e1": {
+                "RelationalTable": {
+                    "DataSourceArn": "arn:aws:quicksight:eu-central-1:<account-id>:datasource/e1b3b49e-a128-435f-8cf1-443a0567b3ef",
+                    "Catalog": "AwsDataCatalog",
+                    "Schema": "rag_bot_obs",
+                    "Name": "v_failures_by_type",
+                    "InputColumns": [
+                        {
+                            "Name": "grain",
+                            "Id": "v_failure-grain-775d03",
+                            "Type": "STRING"
+                        },
+                        {
+                            "Name": "period_label",
+                            "Id": "v_failure-period_la-c1cd9e",
+                            "Type": "STRING"
+                        },
+                        {
+                            "Name": "period_start",
+                            "Id": "v_failure-period_st-f645ac",
+                            "Type": "DATETIME"
+                        },
+                        {
+                            "Name": "period_end",
+                            "Id": "v_failure-period_en-381a7d",
+                            "Type": "DATETIME"
+                        },
+                        {
+                            "Name": "is_complete_period",
+                            "Id": "v_failure-is_comple-bde39c",
+                            "Type": "BOOLEAN"
+                        },
+                        {
+                            "Name": "user_group",
+                            "Id": "v_failure-user_grou-82c5b2",
+                            "Type": "STRING"
+                        },
+                        {
+                            "Name": "model_id",
+                            "Id": "v_failure-model_id-22d2ab",
+                            "Type": "STRING"
+                        },
+                        {
+                            "Name": "app_version",
+                            "Id": "v_failure-app_versi-501f2e",
+                            "Type": "STRING"
+                        },
+                        {
+                            "Name": "status",
+                            "Id": "v_failure-status-3e3f98",
+                            "Type": "STRING"
+                        },
+                        {
+                            "Name": "error_type",
+                            "Id": "v_failure-error_typ-0d2667",
+                            "Type": "STRING"
+                        },
+                        {
+                            "Name": "failed_queries",
+                            "Id": "v_failure-failed_qu-59812d",
+                            "Type": "INTEGER"
+                        }
+                    ]
+                }
+            }
+        },
+        "OutputColumns": [
+            {
+                "Name": "grain",
+                "Id": "v_failure-grain-775d03",
+                "Type": "STRING"
+            },
+            {
+                "Name": "period_label",
+                "Id": "v_failure-period_la-c1cd9e",
+                "Type": "STRING"
+            },
+            {
+                "Name": "period_start",
+                "Id": "v_failure-period_st-f645ac",
+                "Type": "DATETIME"
+            },
+            {
+                "Name": "period_end",
+                "Id": "v_failure-period_en-381a7d",
+                "Type": "DATETIME"
+            },
+            {
+                "Name": "is_complete_period",
+                "Id": "v_failure-is_comple-bde39c",
+                "Type": "INTEGER"
+            },
+            {
+                "Name": "user_group",
+                "Id": "v_failure-user_grou-82c5b2",
+                "Type": "STRING"
+            },
+            {
+                "Name": "model_id",
+                "Id": "v_failure-model_id-22d2ab",
+                "Type": "STRING"
+            },
+            {
+                "Name": "app_version",
+                "Id": "v_failure-app_versi-501f2e",
+                "Type": "STRING"
+            },
+            {
+                "Name": "status",
+                "Id": "v_failure-status-3e3f98",
+                "Type": "STRING"
+            },
+            {
+                "Name": "error_type",
+                "Id": "v_failure-error_typ-0d2667",
+                "Type": "STRING"
+            },
+            {
+                "Name": "failed_queries",
+                "Id": "v_failure-failed_qu-59812d",
+                "Type": "INTEGER"
+            }
+        ],
+        "ImportMode": "SPICE",
+        "ConsumedSpiceCapacityInBytes": 564932,
+        "DataPrepConfiguration": {
+            "SourceTableMap": {
+                "508c511f-9ffc-4110-969e-266a4817be5a": {
+                    "PhysicalTableId": "d4751cee-0cbe-4507-8baf-574e4744b8e1"
+                }
+            },
+            "TransformStepMap": {
+                "a44f8058-6056-40ef-a5ec-0f219764a195": {
+                    "ImportTableStep": {
+                        "Alias": "v_failures_by_type",
+                        "Source": {
+                            "SourceTableId": "508c511f-9ffc-4110-969e-266a4817be5a"
+                        }
+                    }
+                }
+            },
+            "DestinationTableMap": {
+                "7f94ac8f-1536-4adb-a209-7b7eaf758ccd": {
+                    "Alias": "Destination Table 1",
+                    "Source": {
+                        "TransformOperationId": "a44f8058-6056-40ef-a5ec-0f219764a195"
+                    }
+                }
+            }
+        },
+        "SemanticModelConfiguration": {
+            "TableMap": {
+                "a43e0cc3-11b3-4843-ab17-6269a25b55fd": {
+                    "Alias": "Semantic Table 1",
+                    "DestinationTableId": "7f94ac8f-1536-4adb-a209-7b7eaf758ccd",
+                    "RowLevelPermissionConfiguration": {
+                        "RowLevelPermissionDataSet": {
+                            "Namespace": "default",
+                            "Arn": "arn:aws:quicksight:eu-central-1:<account-id>:dataset/79280e83-f5ae-46b5-afe0-5972b1da8fa5",
+                            "PermissionPolicy": "GRANT_ACCESS",
+                            "FormatVersion": "VERSION_1",
+                            "Status": "ENABLED"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "RequestId": "aea757e9-4c85-40a4-9f56-ea0e809dae67"
+}

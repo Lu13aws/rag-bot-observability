@@ -1,0 +1,17 @@
+{
+    "Status": 200,
+    "RefreshSchedules": [
+        {
+            "ScheduleId": "c318191f-9654-4a9b-b549-f8ee2bb0e501",
+            "ScheduleFrequency": {
+                "Interval": "DAILY",
+                "Timezone": "Europe/Zurich",
+                "TimeOfTheDay": "07:00"
+            },
+            "StartAfterDateTime": "2026-12-04T07:00:00+01:00",
+            "RefreshType": "FULL_REFRESH",
+            "Arn": "arn:aws:quicksight:eu-central-1:<account-id>:dataset/a61f7ccf-a9ba-4e84-9d94-80276968fd76/refresh-schedule/c318191f-9654-4a9b-b549-f8ee2bb0e501"
+        }
+    ],
+    "RequestId": "198dfde1-8a09-438f-be07-4e73faae99ed"
+}

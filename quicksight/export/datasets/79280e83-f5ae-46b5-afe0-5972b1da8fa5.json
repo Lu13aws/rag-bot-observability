@@ -1,0 +1,52 @@
+{
+    "Status": 200,
+    "DataSet": {
+        "Arn": "arn:aws:quicksight:eu-central-1:<account-id>:dataset/79280e83-f5ae-46b5-afe0-5972b1da8fa5",
+        "DataSetId": "79280e83-f5ae-46b5-afe0-5972b1da8fa5",
+        "Name": "rls-rules",
+        "CreatedTime": "2026-12-03T16:53:18.681000+01:00",
+        "LastUpdatedTime": "2026-12-03T16:56:22.178000+01:00",
+        "PhysicalTableMap": {
+            "0993f148-64d3-45ee-9b71-9cdf43326236": {}
+        },
+        "LogicalTableMap": {
+            "620dfa85-4d1e-46dd-82ee-fe7d85cf4b4f": {
+                "Alias": "rls-rules",
+                "DataTransforms": [
+                    {
+                        "ProjectOperation": {
+                            "ProjectedColumns": [
+                                "GroupName",
+                                "user_group"
+                            ]
+                        }
+                    }
+                ],
+                "Source": {
+                    "PhysicalTableId": "0993f148-64d3-45ee-9b71-9cdf43326236"
+                }
+            }
+        },
+        "OutputColumns": [
+            {
+                "Name": "GroupName",
+                "Id": "620dfa85-4d1e-46dd-82ee-fe7d85cf4b4f.GroupName",
+                "Type": "STRING"
+            },
+            {
+                "Name": "user_group",
+                "Id": "620dfa85-4d1e-46dd-82ee-fe7d85cf4b4f.user_group",
+                "Type": "STRING"
+            }
+        ],
+        "ImportMode": "SPICE",
+        "ConsumedSpiceCapacityInBytes": 178,
+        "FieldFolders": {},
+        "DataSetUsageConfiguration": {
+            "DisableUseAsDirectQuerySource": false,
+            "DisableUseAsImportedSource": false
+        },
+        "UseAs": "RLS_RULES"
+    },
+    "RequestId": "6d3033d6-5db7-4c13-a286-8510998da190"
+}

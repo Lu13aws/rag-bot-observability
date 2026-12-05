@@ -1,0 +1,61 @@
+{
+    "Status": 200,
+    "DataSet": {
+        "Arn": "arn:aws:quicksight:eu-central-1:<account-id>:dataset/a9d45060-2bd9-4fbf-befb-079bd12f3765",
+        "DataSetId": "a9d45060-2bd9-4fbf-befb-079bd12f3765",
+        "Name": "team-defaults",
+        "CreatedTime": "2026-12-03T17:05:31.233000+01:00",
+        "LastUpdatedTime": "2026-12-03T17:07:34.236000+01:00",
+        "PhysicalTableMap": {
+            "2334902a-1fb6-4101-a7b6-e3a0ec199a88": {}
+        },
+        "OutputColumns": [
+            {
+                "Name": "GroupName",
+                "Id": "team-defa-groupname-ae4a82",
+                "Type": "STRING"
+            },
+            {
+                "Name": "default_user_group",
+                "Id": "team-defa-default_u-0cbb35",
+                "Type": "STRING"
+            }
+        ],
+        "ImportMode": "SPICE",
+        "ConsumedSpiceCapacityInBytes": 181,
+        "DataPrepConfiguration": {
+            "SourceTableMap": {
+                "f68c66f0-76a8-4910-ae33-956f8ca585a9": {
+                    "PhysicalTableId": "2334902a-1fb6-4101-a7b6-e3a0ec199a88"
+                }
+            },
+            "TransformStepMap": {
+                "bf7b97f2-aa5d-49ea-b12b-cf6df912ea16": {
+                    "ImportTableStep": {
+                        "Alias": "team-defaults",
+                        "Source": {
+                            "SourceTableId": "f68c66f0-76a8-4910-ae33-956f8ca585a9"
+                        }
+                    }
+                }
+            },
+            "DestinationTableMap": {
+                "7909d22a-b4f1-4c0b-a656-648fff4db8ce": {
+                    "Alias": "Destination Table 1",
+                    "Source": {
+                        "TransformOperationId": "bf7b97f2-aa5d-49ea-b12b-cf6df912ea16"
+                    }
+                }
+            }
+        },
+        "SemanticModelConfiguration": {
+            "TableMap": {
+                "2b7a436d-791d-4ddf-9833-e4f16b2f19c5": {
+                    "Alias": "Semantic Table 1",
+                    "DestinationTableId": "7909d22a-b4f1-4c0b-a656-648fff4db8ce"
+                }
+            }
+        }
+    },
+    "RequestId": "62df1857-8fa7-4862-bdf6-11ccca3e1cf0"
+}
