@@ -1,9 +1,10 @@
-# SPICE refresh
+# Data freshness
 
-> **Status: Specification, not built yet.** This document describes the
-> planned refresh setup for story S3.3.2 (#31). It will be set up during the
-> QuickSight free trial (Sprint 3) and updated to reflect what was actually
-> implemented.
+> **Status: Implemented in Superset (2026-12-05).** Originally specified as a
+> SPICE refresh in QuickSight (story S3.3.2, #31). QuickSight was cancelled
+> on 2026-12-05; the SPICE refresh was set up there (daily 07:00 / 07:05
+> Europe/Zurich, see `quicksight/export/`) but never ran a scheduled
+> refresh. This document describes the Superset implementation.
 
 ## Purpose
 
@@ -11,37 +12,36 @@ Dashboard users work with current numbers: all queries up to the end of the
 previous day are available by 08:00 Europe/Zurich (NFR-01).
 
 - Requirement: NFR-01
-- Demo data is static (2026-08-01 to 2026-10-29). The daily refresh is set up
-  to show the mechanism; the values do not change.
+- Demo data is static (2026-08-01 to 2026-10-29); the values do not change.
 
-## Refresh schedule
+## Implementation (Superset)
 
-| Dataset | Refresh | Schedule | Reason |
-|---|---|---|---|
-| `v_kpi_all` | Full refresh | Daily 07:00, time zone Europe/Zurich | 13,734 rows (incl. 54 KPI-04 day rows without a value: no rated queries in that selection); an incremental refresh would only add complexity |
-| `v_failures_by_type` | Full refresh | Daily 07:05, Europe/Zurich | Offset so the two Athena queries do not run at the same time |
-| `rls-rules`, `team-defaults` | None | - | File uploads; changed only by uploading the files from `quicksight/rls/` again |
+| Item | Setting | Reason |
+|---|---|---|
+| Data access | Live queries against the Athena views; no import | Superset has no in-memory import like SPICE |
+| Result cache | One hour (`DATA_CACHE_CONFIG` in `superset/superset_config.py`) | Repeated views do not re-query Athena; data is never older than one hour |
+| Freshness | Determined by the pipeline: new data is visible at most one hour after it reaches the Athena tables | No refresh schedule to maintain or monitor |
 
-- Option "Email owners when a refresh fails" is enabled on both datasets;
-  this is the monitoring for NFR-01.
-- SPICE capacity: 10 GB are included per author; both datasets together use
-  far less than 1 MB.
+NFR-01 is therefore met as long as the daily pipeline run (logs -> S3 -> Glue
+-> Athena) finishes before 07:00 Europe/Zurich. With static demo data there
+is no daily pipeline run; this is documented, not simulated.
 
-## Text box on every sheet
+## Text on every dashboard
 
-> Demo data is static (2026-08-01 to 2026-10-29). The daily refresh is set
-> up to show the mechanism; values do not change.
+The "How to read" text states: "Data: synthetic, 2026-08-01 to
+2026-10-29."
 
 ## Cost
 
-Each refresh runs two Athena queries, billed with the 10 MB minimum each:
-about 0.0001 USD per day, about 0.003 USD over the trial. The queries run in
-the tagged workgroup, so the cost is part of the project budget (NFR-03).
+Every chart load runs a small Athena query (at least 10 MB billed, about
+0.00005 USD). With the one-hour cache, even heavy demo use stays far below
+1 USD (NFR-03). The queries run in the tagged workgroup, so the cost is part
+of the project budget.
 
 ## Acceptance (S3.3.2)
 
-| Criterion | Check |
-|---|---|
-| Daily refresh before 08:00 Europe/Zurich (NFR-01) | The schedule of both datasets shows daily 07:00 / 07:05 Europe/Zurich |
-| Refresh history shows a successful run | On the morning after setup, the history of both datasets shows "Completed" with 13,734 and 2,176 rows |
-| Note "demo data is static" documented | Text box on every sheet, and this document |
+| Criterion | Check | Result |
+|---|---|---|
+| Data current by 08:00 Europe/Zurich (NFR-01) | Dashboards query Athena directly; cache timeout below 24 hours | Met: cache 1 hour |
+| Spec updated to the actual setup | This document | Met |
+| Note "demo data is static" | "How to read" text on every dashboard, and this document | Met |

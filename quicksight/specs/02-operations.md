@@ -1,9 +1,10 @@
 # Dashboard sheet: Operations
 
-> **Status: Specification, not built yet.** This document describes the
-> planned QuickSight sheet for story S3.2.2 (#27). It will be built during
-> the QuickSight free trial (Sprint 3) and updated to reflect what was
-> actually implemented.
+> **Status: Implemented in Superset (2026-12-05)** as a dashboard of the same
+> name (`superset/build_dashboards.py`), story S3.2.2 (#27). This specification
+> was written for QuickSight, which was cancelled on 2026-12-05; terms such
+> as sheet, SPICE, parameter and control refer to that design. Deviations
+> and the checks done: `superset/README.md`.
 
 ## Purpose
 
@@ -78,8 +79,6 @@ retrieval 65). KPI-01 and KPI-02 are each evaluated on 64 of 90 days.
 
 ## Open points
 
-- Row-level security (S3.3.1): the rules must be applied to **both**
-  datasets (`v_kpi_all` and `v_failures_by_type`); both have the column
-  `user_group`.
-- As on the management sheet, the default team filter `all` shows no data
-  for Team A or Team B readers (to be solved in S3.3.1).
+- Resolved in Superset: the team filter defaults to its first value,
+  which is the own team for team leads (row-level security hides the other
+  values) and `all` for management (`superset/README.md`).

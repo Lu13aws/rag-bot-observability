@@ -1,9 +1,10 @@
 # Dashboard sheet: Management overview
 
-> **Status: Specification, not built yet.** This document describes the
-> planned QuickSight sheet for story S3.2.1 (#26). It will be built during
-> the QuickSight free trial (Sprint 3) and updated to reflect what was
-> actually implemented.
+> **Status: Implemented in Superset (2026-12-05)** as a dashboard of the same
+> name (`superset/build_dashboards.py`), story S3.2.1 (#26). This specification
+> was written for QuickSight, which was cancelled on 2026-12-05; terms such
+> as sheet, SPICE, parameter and control refer to that design. Deviations
+> and the checks done: `superset/README.md`.
 
 ## Purpose
 
@@ -83,6 +84,6 @@ breaches 8,000 ms on 4 days outside the latency spike.
 
 ## Open points
 
-- Row-level security (S3.3.1): readers of Team A or Team B do not see rows
-  with `user_group = all`, so the default team filter would show no data
-  for them. To be solved in S3.3.1 (e.g. a separate team sheet).
+- Resolved in Superset: the team filter defaults to its first value,
+  which is the own team for team leads (row-level security hides the other
+  values) and `all` for management (`superset/README.md`).

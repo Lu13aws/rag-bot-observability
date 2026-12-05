@@ -23,8 +23,8 @@ and SQL queries must use the definitions in this file only.
   `app_version`. Below the minimum, the value is shown but not evaluated
   against the target.
 - **p95 method:** nearest rank, i.e. the smallest `latency_ms` value such that
-  at least 95 % of the values are less than or equal to it. QuickSight uses
-  `percentileDisc(latency_ms, 95)`. The Athena reference query calculates the
+  at least 95 % of the values are less than or equal to it. The dashboards do not
+  calculate p95; they show the precomputed value of `v_kpi_all`. The Athena reference query calculates the
   exact nearest rank with a window function; `approx_percentile` is not used
   for acceptance because it is an approximation.
 - **Acceptance tolerance:** a dashboard value is correct if its deviation from

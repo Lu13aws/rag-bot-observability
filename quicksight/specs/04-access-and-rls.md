@@ -1,9 +1,39 @@
 # Access control: row-level security and team defaults
 
-> **Status: Specification, not built yet.** This document describes the
-> planned access model for story S3.3.1 (#30). It will be set up during the
-> QuickSight free trial (Sprint 3) and updated to reflect what was actually
-> implemented.
+> **Status: Implemented in Superset (2026-12-05), tests T1 to T5 passed.**
+> Story S3.3.1 (#30). The access model was first built in QuickSight
+> (2026-12-03, exported to `quicksight/export/`, not tested before the
+> cancellation on 2026-12-05). The sections below "Implementation in
+> Superset" describe the original QuickSight design.
+
+## Implementation in Superset
+
+| QuickSight design | Superset implementation (`superset/setup_rls.py`) |
+|---|---|
+| Groups `team-a`, `team-b`, `management` | Marker roles `team_a`, `team_b`, `management` |
+| Reader role | `Gamma` + `kpi_viewer` (datasource access to the two datasets only, no SQL Lab) |
+| Rules dataset `rls-rules` | Regular filters `user_group = 'team_a'` (role `team_a`) and `user_group = 'team_b'` (role `team_b`); no filter for `management` |
+| Users without a rule see no data | Base filter `1 = 0` for everyone except `team_a`, `team_b`, `management` |
+| Author in `management` | `admin` in `management` |
+| Dynamic default `pTeam` from `team-defaults` | Team filter "first value by default": own team for team leads, `all` for management |
+| Three readers (e-mail aliases) | Local test users `reader_team_a`, `reader_team_b`, `reader_management`, `reader_no_team` (`@example.com`, no real addresses) |
+
+Difference to QuickSight: Superset combines all RLS filters of a user with
+**AND**. A user in `team_a` and `team_b` would see no data (QuickSight would
+show both teams). The rule "every user has exactly one team role" still
+applies; `setup_rls.py` assigns at most one.
+
+Test results (2026-12-05, `superset/test_rls.py`, 20 checks, all passed):
+
+| Test | User | Result |
+|---|---|---|
+| T1 | `reader_team_a` | Only `team_a` visible; September volume 5,620; KPI-02 2026-09-16 5.38 %; 12 failures |
+| T2 | `reader_team_b` | Only `team_b`; 3,682; 5.96 %; 9 failures |
+| T3 | `reader_management` | `team_a`, `team_b`, `all`; 9,302; KPI-02 `all` 5.61 % |
+| **T4** | `reader_no_team` | **No rows in both datasets** |
+| T5 | team users | No `team_b` or `all` rows for Team A (and vice versa) in both datasets |
+| T0 | – | Replaced by the "first value by default" team filter; checked in the browser as `reader_team_a` (filter starts with `team_a`) |
+| T6, T7 | – | T6 covered by T1 to T3 (values equal the validator); T7 by the setup script (at most one team role per user) |
 
 ## Purpose
 

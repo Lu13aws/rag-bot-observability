@@ -1,9 +1,10 @@
 # Dashboard sheet: AI engineering
 
-> **Status: Specification, not built yet.** This document describes the
-> planned QuickSight sheet for story S3.2.3 (#28). It will be built during
-> the QuickSight free trial (Sprint 3) and updated to reflect what was
-> actually implemented.
+> **Status: Implemented in Superset (2026-12-05)** as a dashboard of the same
+> name (`superset/build_dashboards.py`), story S3.2.3 (#28). This specification
+> was written for QuickSight, which was cancelled on 2026-12-05; terms such
+> as sheet, SPICE, parameter and control refer to that design. Deviations
+> and the checks done: `superset/README.md`.
 
 ## Purpose
 
@@ -114,5 +115,6 @@ points. This is documented only; the minimum sample size is not changed.
 
 ## Open points
 
-- Row-level security (S3.3.1): as on the other sheets, the default team
-  filter `all` shows no data for Team A or Team B readers.
+- Resolved in Superset: the team filter defaults to its first value,
+  which is the own team for team leads (row-level security hides the other
+  values) and `all` for management (`superset/README.md`).
