@@ -325,7 +325,7 @@
      "acceptance": [["Lists all project resources by tag; dry run by default", true],
                     ["Deletes only after explicit confirmation", true],
                     ["Before cancelling: dashboard definitions (describe-dashboard-definition) and screenshots exported to quicksight/", false],
-                    ["QuickSight cancelled no later than 2026-12-29", false],
+                    ["QuickSight cancelled no later than 2026-12-29", true],
                     ["Decision documented whether the budget is kept or removed", false]],
      "refs": ["NFR-03"]}
   ]
