@@ -50,6 +50,30 @@ the datasets were built and exported (`quicksight/export/`), QuickSight was
 unsubscribed on 2026-12-05. Details: `research/notes/aws-pricing-2026-11.md`
 ("Actual billing") and `research/architecture/bi-tool-after-quicksight.md`.
 
+## Dashboards
+
+Screenshots of the local Superset, signed in as management (all teams).
+
+**Management overview**, day 2026-09-16: target status of all KPIs, breaches
+over time, monthly volume and cost.
+![Management overview](docs/images/superset-management.png)
+
+Target status table of the same day: the error rate (KPI-02) breaches its
+target during the faulty release.
+![M1 target status 2026-09-16](docs/images/superset-management-m1-day-breach.png)
+
+**Operations**: daily response time, error rate, failures by type, volume and
+the days that breach a target.
+![Operations](docs/images/superset-operations.png)
+
+**AI engineering**, model-small, week 2026-W42: no-source share and feedback
+per week and the model comparison during the knowledge gap.
+![AI engineering](docs/images/superset-ai-engineering.png)
+
+Row-level security: the same Operations dashboard for a Team A user shows only
+`team_a` data (build of 2026-12-05, before the final formatting).
+![Operations for Team A](docs/images/superset-operations-rls-team-a.png)
+
 ## KPIs
 Response time (p95), error rate, share of queries without sources,
 positive feedback, feedback rate, cost per query, query volume.
