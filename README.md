@@ -29,10 +29,20 @@ All data is synthetic.
 | 5 | Athena tables and KPI reference views (`sql/`) | implemented |
 | 6 | Superset (local Docker) with least-privilege IAM user: datasets, row-level security, three dashboards (`superset/`) | implemented; RLS tests and UAT passed (2026-12-06) |
 
-Flow: synthetic logs -> S3 raw -> Glue (Parquet) -> S3 processed -> Athena
-views -> Superset. The dashboards are specified in `quicksight/specs/` and
-built as code (`superset/build_dashboards.py`); setup, checks and
-deviations: `superset/README.md`.
+```mermaid
+flowchart LR
+  gen["Synthetic logs<br/>(local generator)"] --> raw[("S3 raw/")]
+  raw --> glue["Glue job<br/>JSON to Parquet"]
+  glue --> proc[("S3 processed/")]
+  proc --> ath["Athena<br/>KPI views"]
+  ath --> ss["Superset (local)<br/>RLS, 3 dashboards"]
+  gen -. "compare_kpis.py" .- ath
+```
+
+Components, S3 layout, key decisions and what is not implemented:
+`docs/04-architecture.md`. The dashboards are specified in
+`quicksight/specs/` and built as code (`superset/build_dashboards.py`);
+setup, checks and deviations: `superset/README.md`.
 
 Why not QuickSight: it was subscribed on 2026-12-03 for its free trial,
 but the trial was not applied and the infrastructure fee was charged. After
@@ -57,6 +67,8 @@ period and dimension combination (`ingestion/compare_kpis.py`).
 - [x] UAT executed on 2026-12-06: 9 passed, 1 passed with deviation, 1 deviation accepted (`docs/05-uat.md`)
 - [x] Governance notes: classification, ownership, access, retention (`docs/06-governance.md`)
 - [x] Credential check as pre-commit hook
+- [x] Architecture documentation (`docs/04-architecture.md`)
+- [ ] Teardown of all AWS resources (`infra/13_teardown.sh`)
 
 ## Data
 Only synthetic data. No personal data.
