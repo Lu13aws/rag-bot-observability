@@ -104,8 +104,13 @@ type "Usage" only (no credit):
 | Date | Usage types | Cost |
 |---|---|---|
 | 2026-12-03 (from the afternoon) | Infrastructure fee (Q-QS-Fee), Author Pro, Reader | 3.62 USD |
-| 2026-12-04 | Infrastructure fee for about 23 hours (7.73 USD), Author Pro for about 12 hours, then the standard Enterprise user role (Admin), Reader | 9.01 USD |
-| 2026-12-05 | Not posted when this note was written | open |
+| 2026-12-04 | Infrastructure fee for the whole day (8.06 USD), Author Pro for about 12 hours, then the standard Enterprise user role (Admin), Reader | 9.39 USD |
+| 2026-12-05 | Infrastructure fee for about 11 hours until the cancellation (3.70 USD), Admin, Reader | 4.18 USD |
+| 2026-12-06 | No QuickSight usage | 0.00 USD |
+| **Total** | | **17.19 USD** |
+
+Values from Cost Explorer on 2026-12-06, still marked as estimated; the
+final amounts are on the monthly invoice.
 
 - The author was switched from Admin Pro to the standard Admin role on
   2026-12-04, as the welcome e-mail recommends. Only the user charge
