@@ -2,13 +2,14 @@
 
 Requirements-first KPI monitoring for a RAG assistant on AWS: S3, Glue and Athena, with dashboards and row-level security in Apache Superset.
 
-> Status: work in progress
+> Status: complete. UAT on 2026-12-06, exit criteria met (`docs/05-uat.md`). All AWS
+> resources were removed afterwards; the scripts below rebuild them.
 
 ## Goal
 Show how business needs for an AI bot are turned into clear reporting
 requirements, a KPI catalog and management dashboards. The monitored
 system is a fictional RAG assistant inspired by my own RAG platform
-(private, not publicly accessible).
+([ai-platform-project-v1](https://github.com/Lu13aws/ai-platform-project-v1)).
 All data is synthetic.
 
 ## Approach
