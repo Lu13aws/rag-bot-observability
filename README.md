@@ -164,6 +164,15 @@ Dashboards (details in `superset/README.md`):
 | `superset/test_rls.py` | RLS tests T1 to T5 through the Superset API |
 | `superset/build_dashboards.sh` | The three dashboards, as code |
 
+Demo (whole setup in one run, e.g. before a presentation):
+
+| Script | Step |
+|---|---|
+| `infra/15_demo_up.sh` | Runs all steps above in order, from the sample data to the RLS tests; asks once, stops at the first error; about 45 to 60 minutes, cost below 0.10 USD. `--plan` only lists the steps |
+| `infra/16_demo_down.sh` | Teardown (asks per resource), then removes the local Superset and the local AWS profile of the Superset user |
+
+`15_demo_up.sh` has not yet been run end to end; the single scripts have.
+
 After testing:
 
 | Script | Step | Status |
