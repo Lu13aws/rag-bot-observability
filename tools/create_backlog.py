@@ -265,9 +265,11 @@ def main() -> None:
                    "--field-id", fields[field]["id"],
                    "--single-select-option-id", option_ids[field][value])
 
-    # 6. Close completed issues
+    # 6. Close completed issues, children first: GitHub refuses to close a
+    #    parent issue while one of its sub-issues is still open.
     print("\n== Close completed")
-    for item in items:
+    close_order = {"story": 0, "feature": 1, "epic": 2}
+    for item in sorted(items, key=lambda i: close_order.get(i["type"], 0)):
         if not item.get("closed"):
             continue
         state = existing.get(item["title"], {}).get("state", "OPEN")
