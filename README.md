@@ -27,7 +27,7 @@ All data is synthetic.
 | 3 | Glue job: JSON to Parquet/Snappy, partitioned by `dt` | implemented |
 | 4 | S3 `processed/` and Glue Data Catalog | implemented |
 | 5 | Athena tables and KPI reference views (`sql/`) | implemented |
-| 6 | Superset (local Docker) with least-privilege IAM user: datasets, row-level security, three dashboards (`superset/`) | implemented; RLS tests passed; UAT pending |
+| 6 | Superset (local Docker) with least-privilege IAM user: datasets, row-level security, three dashboards (`superset/`) | implemented; RLS tests and UAT passed (2026-12-06) |
 
 Flow: synthetic logs -> S3 raw -> Glue (Parquet) -> S3 processed -> Athena
 views -> Superset. The dashboards are specified in `quicksight/specs/` and
@@ -54,7 +54,8 @@ period and dimension combination (`ingestion/compare_kpis.py`).
 - [x] Pipeline (S3, Glue, Athena)
 - [x] Dashboards in Superset (management, operations, AI engineering)
 - [x] Row-level security (tests T1 to T5 passed) and data freshness
-- [ ] UAT and governance notes (UAT test cases drafted, not executed)
+- [x] UAT executed on 2026-12-06: 9 passed, 1 passed with deviation, 1 deviation accepted (`docs/05-uat.md`)
+- [ ] Governance notes
 - [x] Credential check as pre-commit hook
 
 ## Data
