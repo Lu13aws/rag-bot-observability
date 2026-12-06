@@ -18,7 +18,9 @@ MISSING=0
 check() {
   local label="$1" relevant="$2"; shift 2
   local value
-  value="$("$@" 2>/dev/null | tr -d '\r')"
+  # "|| value=" keeps set -e + pipefail from ending the script when the read
+  # fails (e.g. a bucket without any tags returns NoSuchTagSet)
+  value="$("$@" 2>/dev/null | tr -d '\r')" || value=""
   if [[ "$value" == "$PROJECT" ]]; then
     printf '  %-34s tagged     (cost-relevant: %s)\n' "$label" "$relevant"
   else
