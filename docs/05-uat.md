@@ -54,7 +54,7 @@ Superset dashboards and the Athena reference views.
   accepted decision.
 - Superset needs no cancellation; after the UAT the project resources are
   removed with `infra/13_teardown.sh` and the local Superset with
-  `docker compose down -v` (`superset/README.md`).
+  `docker compose down -v` (`superset/README.md`). Done on 2026-12-06.
 
 ## Protocol
 

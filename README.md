@@ -29,6 +29,9 @@ All data is synthetic.
 | 5 | Athena tables and KPI reference views (`sql/`) | implemented |
 | 6 | Superset (local Docker) with least-privilege IAM user: datasets, row-level security, three dashboards (`superset/`) | implemented; RLS tests and UAT passed (2026-12-06) |
 
+All AWS resources and the local Superset were removed on 2026-12-06 after
+the UAT (`infra/13_teardown.sh`); the scripts below rebuild them.
+
 ```mermaid
 flowchart LR
   gen["Synthetic logs<br/>(local generator)"] --> raw[("S3 raw/")]
@@ -92,7 +95,7 @@ period and dimension combination (`ingestion/compare_kpis.py`).
 - [x] Governance notes: classification, ownership, access, retention (`docs/06-governance.md`)
 - [x] Credential check as pre-commit hook
 - [x] Architecture documentation (`docs/04-architecture.md`)
-- [ ] Teardown of all AWS resources (`infra/13_teardown.sh`)
+- [x] Teardown of all AWS resources and the local Superset on 2026-12-06; budget kept until the final invoice
 
 ## Data
 Only synthetic data. No personal data.
@@ -166,7 +169,7 @@ After testing:
 | Script | Step | Status |
 |---|---|---|
 | `infra/12_quicksight_export.sh` | Read-only export of the QuickSight dashboard, analysis and dataset definitions before QuickSight is cancelled; account ID, e-mail addresses and bucket name are masked | run on 2026-12-05 (`quicksight/export/`) |
-| `infra/13_teardown.sh` | List all project resources by tag and delete them, incl. the Superset IAM user; dry run by default, `--execute` asks for confirmation per resource | not run yet |
+| `infra/13_teardown.sh` | List all project resources by tag and delete them, incl. the Superset IAM user; dry run by default, `--execute` asks for confirmation per resource | run on 2026-12-06; all resources deleted except the budget (kept until the final invoice) |
 
 ## Credential check (before each commit)
 

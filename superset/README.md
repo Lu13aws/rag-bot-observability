@@ -138,3 +138,7 @@ docker compose -f superset/docker-compose.yml down -v     # remove container and
 ```
 
 The IAM user is deleted by `infra/13_teardown.sh`.
+
+Done on 2026-12-06 after the UAT: container, volume and the local image
+removed, IAM user and local AWS profile `rag-bot-obs-superset` deleted.
+Screenshots of the final dashboards: `docs/images/`.

@@ -2,7 +2,9 @@
 
 > **Status: Describes the implemented state on 2026-12-06.** Story S4.3.1
 > (#39). Only components that exist in this repository and were run are
-> shown; section 5 lists what is deliberately not implemented.
+> shown; section 5 lists what is deliberately not implemented. All AWS
+> resources and the local Superset were removed on 2026-12-06 after the UAT;
+> the scripts in `infra/` and `superset/` rebuild this state.
 
 ## 1. Overview
 

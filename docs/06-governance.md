@@ -118,6 +118,13 @@ short project duration they would add configuration without benefit.
 The teardown deletes only after typing the name of each resource and
 lists tagged resources it does not know without deleting them.
 
+**Executed on 2026-12-06:** S3 bucket, Glue job and database, Athena
+workgroup, IAM role and IAM user deleted; a dry run afterwards found none of
+them and no tagged resource. The local Superset (container, volume, image)
+and the local AWS profile were removed the same day. The budget is kept
+until the last invoice is final. Athena query history is deleted with
+the workgroup.
+
 ## 6. Open points
 
 - The QuickSight service role and policies in IAM date from an earlier
