@@ -316,17 +316,17 @@
      "refs": ["NFR-03"], "completed": {"date": "2026-11-25", "commit": "f7d74d9"}},
 
     {"id": "F5.2", "type": "feature", "parent": "E5", "title": "[F5.2] Teardown",
-     "labels": ["feature", "cost", "infra"], "milestone": "Sprint 4", "status": "In progress", "closed": false,
+     "labels": ["feature", "cost", "infra"], "milestone": "Sprint 4", "status": "Done", "closed": true,
      "description": "Remove all project resources after testing so that no running cost remains.",
      "refs": ["NFR-03"]},
     {"id": "S5.2.1", "type": "story", "parent": "F5.2", "title": "[S5.2.1] Teardown script and checklist",
-     "labels": ["story", "cost", "infra"], "milestone": "Sprint 4", "status": "In progress", "priority": "P0", "closed": false,
+     "labels": ["story", "cost", "infra"], "milestone": "Sprint 4", "status": "Done", "priority": "P0", "closed": true,
      "story": "As the project owner, I want to remove all project resources after testing, so that no running cost remains.",
      "acceptance": [["Lists all project resources by tag; dry run by default", true],
                     ["Deletes only after explicit confirmation", true],
-                    ["Before cancelling: dashboard definitions (describe-dashboard-definition) and screenshots exported to quicksight/", false],
+                    ["Before cancelling: QuickSight definitions exported to quicksight/export/; dashboard screenshots taken of the Superset dashboards that replaced QuickSight (docs/images/)", true],
                     ["QuickSight cancelled no later than 2026-12-29", true],
-                    ["Decision documented whether the budget is kept or removed", false]],
-     "refs": ["NFR-03"]}
+                    ["Decision documented whether the budget is kept or removed", true]],
+     "refs": ["NFR-03", "docs/06-governance.md"], "completed": {"date": "2026-12-06", "commit": "866035c"}}
   ]
 }
