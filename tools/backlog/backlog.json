@@ -19,7 +19,7 @@
      "description": "Glue job, Athena tables and KPI reference views."},
     {"title": "Sprint 3", "due_on": "2026-12-22", "state": "closed",
      "description": "Start of the QuickSight free trial, dashboards, row-level security and refresh."},
-    {"title": "Sprint 4", "due_on": "2027-01-05", "state": "open",
+    {"title": "Sprint 4", "due_on": "2027-01-05", "state": "closed",
      "description": "UAT, governance, documentation and teardown. QuickSight is cancelled no later than 2026-12-29; UAT is completed before that date."}
   ],
   "issues": [
@@ -231,9 +231,9 @@
      "refs": ["NFR-01"], "completed": {"date": "2026-12-05", "commit": "447debc"}},
 
     {"id": "E4", "type": "epic", "title": "[Epic 4] Governance and quality",
-     "labels": ["epic", "governance"], "milestone": null, "status": "In progress", "closed": false,
+     "labels": ["epic", "governance"], "milestone": null, "status": "Done", "closed": true,
      "description": "Make the solution verifiable and trustworthy: acceptance testing against the requirements, governance notes, an automated credential check and documentation of what is actually implemented.",
-     "refs": ["docs/"]},
+     "refs": ["docs/"], "completed": {"date": "2026-12-06", "commit": "9b527a1"}},
 
     {"id": "F4.1", "type": "feature", "parent": "E4", "title": "[F4.1] Acceptance testing",
      "labels": ["feature", "governance"], "milestone": "Sprint 4", "status": "Done", "closed": true,
