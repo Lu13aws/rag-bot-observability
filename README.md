@@ -55,7 +55,7 @@ period and dimension combination (`ingestion/compare_kpis.py`).
 - [x] Dashboards in Superset (management, operations, AI engineering)
 - [x] Row-level security (tests T1 to T5 passed) and data freshness
 - [x] UAT executed on 2026-12-06: 9 passed, 1 passed with deviation, 1 deviation accepted (`docs/05-uat.md`)
-- [ ] Governance notes
+- [x] Governance notes: classification, ownership, access, retention (`docs/06-governance.md`)
 - [x] Credential check as pre-commit hook
 
 ## Data
